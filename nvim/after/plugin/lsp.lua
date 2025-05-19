@@ -117,20 +117,11 @@ require('mason-lspconfig').setup({
     ensure_installed = {
         'zls',
         'csharp_ls',
-        'rust_analyzer',
         'lua_ls',
-        'dockerls',
-        'docker_compose_language_service',
         'fsautocomplete',
-        'html',
-        'jsonls',
-        'ts_ls',
         'marksman',
-        'sqlls',
         'taplo',
-        'vimls',
         'lemminx',
-        'yamlls'
     },
     handlers = {
         default_setup,

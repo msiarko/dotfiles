@@ -12,7 +12,7 @@
 
 require 'nvim-treesitter.configs'.setup {
     -- A list of parser names, or "all"
-    ensure_installed = { "c_sharp", "javascript", "typescript", "regex", "bash", "markdown", "markdown_inline", "lua", "rust", "fsharp", "zig" },
+    ensure_installed = { "c_sharp", "regex", "bash", "markdown", "markdown_inline", "lua", "fsharp", "zig" },
 
     -- Install parsers synchronously (only applied to `ensure_installed`)
     sync_install = false,
