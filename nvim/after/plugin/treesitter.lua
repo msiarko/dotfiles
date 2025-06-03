@@ -1,18 +1,6 @@
--- local parser_config = require('nvim-treesitter.parsers').get_parser_configs()
--- parser_config.fsharp = {
---    install_info = {
---        url = 'https://github.com/ionide/tree-sitter-fsharp',
---        branch = 'main',
---        files = { 'src/scanner.c', 'src/parser.c' },
---        location = "fsharp"
---    },
---    requires_generate_from_grammar = false,
---    filetype = 'fsharp',
---}
-
 require 'nvim-treesitter.configs'.setup {
     -- A list of parser names, or "all"
-    ensure_installed = { "c_sharp", "regex", "bash", "markdown", "markdown_inline", "lua", "fsharp", "zig" },
+    ensure_installed = { "c_sharp", "regex", "bash", "vimdoc", "markdown", "markdown_inline", "lua", "fsharp", "zig" },
 
     -- Install parsers synchronously (only applied to `ensure_installed`)
     sync_install = false,

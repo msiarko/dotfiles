@@ -3,7 +3,7 @@ local lualine = require("lualine")
 -- configure lualine with modified theme
 lualine.setup({
     options = {
-        icons_enabled = false,
+        icons_enabled = true,
     },
     sections = {
         lualine_a = { 'mode' },
