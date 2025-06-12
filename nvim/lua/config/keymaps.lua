@@ -7,7 +7,7 @@ vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 vim.keymap.set('n', 'n', 'nzz')
 vim.keymap.set('n', 'N', 'Nzz')
 
-vim.keymap.set("i", "<leader>c", "<Esc>")
+vim.keymap.set("i", "jj", "<Esc>")
 vim.keymap.set("n", "<leader><leader>", function()
     vim.cmd("so")
 end)
@@ -31,3 +31,7 @@ vim.keymap.set('n', '<C->>', '<C-w>>')
 vim.keymap.set('n', '<C-<>', '<C-w><')
 
 vim.keymap.set('n', '<A-d>', 'Yp')
+vim.keymap.set("n", '<leader>i',
+    function()
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ 0 }), { 0 })
+    end)
