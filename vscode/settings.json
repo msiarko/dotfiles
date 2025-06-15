@@ -163,7 +163,7 @@
         {
             "before": [
                 "g",
-                "d"
+                "o"
             ],
             "commands": [
                 "editor.action.goToDefinition"
@@ -199,7 +199,7 @@
         {
             "before": [
                 "g",
-                "o"
+                "d"
             ],
             "commands": [
                 "editor.action.goToDeclaration"
