@@ -3,7 +3,12 @@ return {
     'neovim/nvim-lspconfig',
     {
         'williamboman/mason.nvim',
-        opts = {}
+        opts = {
+            registries = {
+                "github:mason-org/mason-registry",
+                "github:Crashdummyy/mason-registry",
+            },
+        }
     },
     'williamboman/mason-lspconfig.nvim',
 
@@ -13,5 +18,4 @@ return {
         version = '1.*',
         opts_extend = { "sources.default" }
     },
-    'Hoffs/omnisharp-extended-lsp.nvim',
 }

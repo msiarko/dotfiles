@@ -11,18 +11,18 @@ vim.api.nvim_create_autocmd('LspAttach', {
             buffer = args.buf
         }
 
-        local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
-        if client.name == 'omnisharp' then
-            vim.keymap.set('n', 'gd', '<cmd>lua require("omnisharp_extended").lsp_definition()<cr>', opts)
-            vim.keymap.set('n', 'gD', '<cmd>lua require("omnisharp_extended").lsp_type_definition()<cr>', opts)
-            vim.keymap.set('n', 'gr', '<cmd>lua require("omnisharp_extended").lsp_references()<cr>', opts)
-            vim.keymap.set('n', 'gi', '<cmd>lua require("omnisharp_extended").lsp_implementation()<cr>', opts)
-        else
-            vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<cr>', opts)
-            vim.keymap.set('n', 'gD', '<cmd>lua vim.lsp.buf.type_definition()', opts)
-            vim.keymap.set('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<cr>', opts)
-            vim.keymap.set('n', 'gr', '<cmd>lua vim.lsp.buf.references()<cr>', opts)
-        end
+        -- local client = assert(vim.lsp.get_client_by_id(args.data.client_id))
+        -- if client.name == 'omnisharp' then
+        --     vim.keymap.set('n', 'gd', '<cmd>lua require("omnisharp_extended").lsp_definition()<cr>', opts)
+        --     vim.keymap.set('n', 'gD', '<cmd>lua require("omnisharp_extended").lsp_type_definition()<cr>', opts)
+        --     vim.keymap.set('n', 'gr', '<cmd>lua require("omnisharp_extended").lsp_references()<cr>', opts)
+        --     vim.keymap.set('n', 'gi', '<cmd>lua require("omnisharp_extended").lsp_implementation()<cr>', opts)
+        -- else
+        vim.keymap.set('n', 'gd', '<cmd>lua vim.lsp.buf.definition()<cr>', opts)
+        vim.keymap.set('n', 'gD', '<cmd>lua vim.lsp.buf.type_definition()', opts)
+        vim.keymap.set('n', 'gi', '<cmd>lua vim.lsp.buf.implementation()<cr>', opts)
+        vim.keymap.set('n', 'gr', '<cmd>lua vim.lsp.buf.references()<cr>', opts)
+        -- end
         vim.keymap.set('n', 'go', '<cmd>lua vim.lsp.buf.declaration()<cr>', opts)
         vim.keymap.set('n', 'gs', '<cmd>lua vim.lsp.buf.signature_help()<cr>', opts)
         vim.keymap.set('n', 'rr', '<cmd>lua vim.lsp.buf.rename()<cr>', opts)
@@ -31,7 +31,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 })
 
-local ensure_installed = { 'zls', 'omnisharp', 'lua_ls', 'fsautocomplete', 'marksman', 'taplo', 'lemminx' }
+local ensure_installed = { 'zls', 'lua_ls', 'fsautocomplete', 'marksman', 'taplo', 'lemminx' }
 
 require('mason-lspconfig').setup({
     ensure_installed = ensure_installed,
@@ -125,25 +125,25 @@ for _, server in ipairs(ensure_installed) do
 
             local omnisharp_bin = vim.fn.stdpath "data" .. "\\mason\\packages\\omnisharp\\OmniSharp.exe"
             local settings = {
-                RoslynExtensionsOptions = {
-                    enableAnalyzersSupport = true,
-                    enableImportCompletion = true,
-                    enableDecompilationSupport = true,
-                    inlayHintsOptions = {
-                        enableForParameters = true,
-                        forLiteralParameters = true,
-                        forIndexerParameters = true,
-                        forObjectCreationParameters = true,
-                        forOtherParameters = true,
-                        suppressForParametersThatDifferOnlyBySuffix = false,
-                        suppressForParametersThatMatchMethodIntent = false,
-                        suppressForParametersThatMatchArgumentName = false,
-                        enableForTypes = true,
-                        forImplicitVariableTypes = true,
-                        forLambdaParameterTypes = true,
-                        forImplicitObjectCreation = true
-                    }
-                },
+                -- RoslynExtensionsOptions = {
+                --     enableAnalyzersSupport = true,
+                --     enableImportCompletion = true,
+                --     enableDecompilationSupport = true,
+                --     inlayHintsOptions = {
+                --         enableForParameters = true,
+                --         forLiteralParameters = true,
+                --         forIndexerParameters = true,
+                --         forObjectCreationParameters = true,
+                --         forOtherParameters = true,
+                --         suppressForParametersThatDifferOnlyBySuffix = false,
+                --         suppressForParametersThatMatchMethodIntent = false,
+                --         suppressForParametersThatMatchArgumentName = false,
+                --         enableForTypes = true,
+                --         forImplicitVariableTypes = true,
+                --         forLambdaParameterTypes = true,
+                --         forImplicitObjectCreation = true
+                --     }
+                -- },
             }
             local util = require('lspconfig/util')
             local cmd = { omnisharp_bin }

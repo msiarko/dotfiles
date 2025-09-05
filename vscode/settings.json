@@ -279,8 +279,8 @@
             "commands": [
                 "editor.action.commentLine"
             ]
-        },
+        }
     ],
     "workbench.layoutControl.enabled": false,
-    "zenMode.hideLineNumbers": false,
+    "zenMode.hideLineNumbers": false
 }

@@ -32,7 +32,7 @@
     },
     {
         "key": "alt+p",
-        "command": "workbench.action.quickOpen",
+        "command": "workbench.action.quickOpen"
     },
     {
         "command": "workbench.action.focusSideBar",
@@ -63,5 +63,5 @@
         "command": "deleteFile",
         "key": "d",
         "when": "filesExplorerFocus && !inputFocus"
-    },
+    }
 ]
