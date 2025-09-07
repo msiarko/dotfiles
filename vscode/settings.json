@@ -103,7 +103,7 @@
                 "q"
             ],
             "commands": [
-                ":q!"
+                "workbench.action.closeActiveEditor"
             ]
         },
         {
@@ -131,16 +131,6 @@
             ],
             "commands": [
                 "editor.action.marker.next"
-            ]
-        },
-        {
-            "before": [
-                "leader",
-                "q",
-                "f"
-            ],
-            "commands": [
-                "editor.action.quickFix"
             ]
         },
         {
@@ -194,6 +184,15 @@
             ],
             "commands": [
                 "editor.action.goToReferences"
+            ]
+        },
+        {
+            "before": [
+                "g",
+                "."
+            ],
+            "commands": [
+                "editor.action.quickFix"
             ]
         },
         {
@@ -281,6 +280,9 @@
             ]
         }
     ],
+    "vim.handleKeys": {
+        "<C-i>": false,
+    },
     "workbench.layoutControl.enabled": false,
     "zenMode.hideLineNumbers": false
 }
