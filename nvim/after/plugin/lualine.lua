@@ -1,9 +1,9 @@
 local lualine = require("lualine")
 
--- configure lualine with modified theme
-lualine.setup({
+local opts = {
     options = {
-        icons_enabled = false,
+        icons_enabled = true,
+        theme = 'gruvbox-material'
     },
     sections = {
         lualine_a = { 'mode' },
@@ -16,4 +16,6 @@ lualine.setup({
     tabline = {
         lualine_a = { 'buffers' }
     }
-})
+}
+
+lualine.setup(opts)
