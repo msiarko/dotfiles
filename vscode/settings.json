@@ -12,7 +12,6 @@
     "editor.cursorSmoothCaretAnimation": "on",
     "workbench.editor.decorations.badges": true,
     "workbench.editor.decorations.colors": true,
-    "docker.showStartPage": false,
     "liveshare.featureSet": "insiders",
     "editor.formatOnType": true,
     "editor.formatOnPaste": true,
@@ -20,26 +19,13 @@
     "workbench.editorAssociations": {
         "*.ipynb": "jupyter-notebook"
     },
-    "workbench.iconTheme": "vscode-icons",
-    "editor.occurrencesHighlight": "off",
-    "terminal.external.osxExec": "iTerm.app",
     "debug.allowBreakpointsEverywhere": true,
     "security.workspace.trust.enabled": false,
     "editor.bracketPairColorization.enabled": true,
     "editor.inlineSuggest.enabled": true,
-    "github.copilot.enable": {
-        "*": false,
-        "yaml": false,
-        "plaintext": true,
-        "markdown": false,
-        "rust": false,
-        "javascriptreact": true,
-        "javascript": true
-    },
     "editor.guides.bracketPairs": true,
     "explorer.confirmDelete": false,
     "javascript.updateImportsOnFileMove.enabled": "always",
-    "FSharp.suggestGitignore": false,
     "[javascript]": {
         "editor.defaultFormatter": "vscode.typescript-language-features"
     },
@@ -50,26 +36,68 @@
     "emmet.includeLanguages": {
         "aspnetcorerazor": "html"
     },
-    "terminal.integrated.defaultProfile.windows": "PowerShell",
     "terminal.external.windowsExec": "%LocalAppData%\\Microsoft\\WindowsApps\\wt.exe",
     "terminal.integrated.persistentSessionReviveProcess": "never",
-    "zig.zls.enabled": "on",
-    "@azure.argTenant": "",
     "dotnet.unitTests.runSettingsPath": "/workspaces/runtime/artifacts/obj/vscode/.runsettings",
+    "zenMode.hideLineNumbers": false,
+    "workbench.iconTheme": "vscode-icons",
+    "vs-kubernetes": {
+        "disable-linters": [
+            "resource-requests",
+            "resource-limits"
+        ],
+    },
     "zig.path": "zig",
     "zig.zls.path": "zls",
-    "[fsharp]": {
-        "editor.defaultFormatter": "Ionide.Ionide-fsharp",
-        "editor.inlayHints.enabled": "off",
-        "editor.formatOnSave": true,
-    },
     "editor.minimap.enabled": false,
+    "diffEditor.codeLens": true,
     "breadcrumbs.enabled": false,
+    "remote.autoForwardPortsSource": "hybrid",
     "vim.foldfix": true,
     "vim.hlsearch": true,
     "vim.highlightedyank.enable": true,
     "vim.leader": "<Space>",
     "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "h"
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "j"
+            ],
+            "after": [
+                "h"
+            ]
+        },
+        {
+            "before": [
+                "k"
+            ],
+            "after": [
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "l"
+            ],
+            "after": [
+                "k"
+            ]
+        },
+        {
+            "before": [
+                ";"
+            ],
+            "after": [
+                "l"
+            ]
+        },
         {
             "before": [
                 "leader",
@@ -139,7 +167,7 @@
                 "f"
             ],
             "commands": [
-                "editor.action.formatDocument"
+                "workbench.action.quickOpen"
             ]
         },
         {
@@ -227,8 +255,8 @@
     "vim.insertModeKeyBindings": [
         {
             "before": [
-                "j",
-                "j"
+                "k",
+                "k"
             ],
             "after": [
                 "Esc"
@@ -239,7 +267,7 @@
     "vim.visualModeKeyBindings": [
         {
             "before": [
-                "H"
+                "J"
             ],
             "commands": [
                 "editor.action.outdentLines"
@@ -247,7 +275,7 @@
         },
         {
             "before": [
-                "L"
+                ":"
             ],
             "commands": [
                 "editor.action.indentLines"
@@ -255,7 +283,7 @@
         },
         {
             "before": [
-                "J"
+                "K"
             ],
             "commands": [
                 "editor.action.moveLinesDownAction"
@@ -263,7 +291,7 @@
         },
         {
             "before": [
-                "K"
+                "L"
             ],
             "commands": [
                 "editor.action.moveLinesUpAction"
@@ -280,9 +308,58 @@
             ]
         }
     ],
+    "vim.visualModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "H"
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "h"
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "j"
+            ],
+            "after": [
+                "h"
+            ]
+        },
+        {
+            "before": [
+                "k"
+            ],
+            "after": [
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "l"
+            ],
+            "after": [
+                "k"
+            ]
+        },
+        {
+            "before": [
+                ";"
+            ],
+            "after": [
+                "l"
+            ]
+        }
+    ],
     "vim.handleKeys": {
         "<C-i>": false,
     },
     "workbench.layoutControl.enabled": false,
-    "zenMode.hideLineNumbers": false
 }
