@@ -45,11 +45,12 @@
         "disable-linters": [
             "resource-requests",
             "resource-limits"
-        ],
+        ]
     },
     "zig.path": "zig",
     "zig.zls.path": "zls",
     "editor.minimap.enabled": false,
+    "editor.lineNumbers": "relative",
     "diffEditor.codeLens": true,
     "breadcrumbs.enabled": false,
     "remote.autoForwardPortsSource": "hybrid",
@@ -58,6 +59,46 @@
     "vim.highlightedyank.enable": true,
     "vim.leader": "<Space>",
     "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "h"
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "j"
+            ],
+            "after": [
+                "h"
+            ]
+        },
+        {
+            "before": [
+                "k"
+            ],
+            "after": [
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "l"
+            ],
+            "after": [
+                "k"
+            ]
+        },
+        {
+            "before": [
+                ";"
+            ],
+            "after": [
+                "l"
+            ]
+        },
         {
             "before": [
                 "h"
@@ -250,7 +291,7 @@
             "commands": [
                 "editor.action.refactor"
             ]
-        },
+        }
     ],
     "vim.insertModeKeyBindings": [
         {
@@ -359,7 +400,7 @@
         }
     ],
     "vim.handleKeys": {
-        "<C-i>": false,
+        "<C-i>": false
     },
-    "workbench.layoutControl.enabled": false,
+    "workbench.layoutControl.enabled": false
 }
