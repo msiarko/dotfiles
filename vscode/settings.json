@@ -50,88 +50,6 @@
                 "workbench.action.showCommands",
             ],
             "silent": true
-        }
-    ],
-    "vim.normalModeKeyBindingsNonRecursive": [
-        {
-            "before": [
-                "h"
-            ],
-            "after": [
-                "<Nop>"
-            ]
-        },
-        {
-            "before": [
-                "j"
-            ],
-            "after": [
-                "h"
-            ]
-        },
-        {
-            "before": [
-                "k"
-            ],
-            "after": [
-                "j"
-            ]
-        },
-        {
-            "before": [
-                "l"
-            ],
-            "after": [
-                "k"
-            ]
-        },
-        {
-            "before": [
-                ";"
-            ],
-            "after": [
-                "l"
-            ]
-        },
-        {
-            "before": [
-                "h"
-            ],
-            "after": [
-                "<Nop>"
-            ]
-        },
-        {
-            "before": [
-                "j"
-            ],
-            "after": [
-                "h"
-            ]
-        },
-        {
-            "before": [
-                "k"
-            ],
-            "after": [
-                "j"
-            ]
-        },
-        {
-            "before": [
-                "l"
-            ],
-            "after": [
-                "k"
-            ]
-        },
-        {
-            "before": [
-                ";"
-            ],
-            "after": [
-                "l"
-            ]
         },
         {
             "before": [
@@ -208,7 +126,7 @@
                 "K"
             ],
             "commands": [
-                "editor.action.showDefinitionPreviewHover"
+                "editor.action.showHover"
             ],
             "silent": true
         },
@@ -294,6 +212,48 @@
             "silent": true
         }
     ],
+    "vim.normalModeKeyBindingsNonRecursive": [
+        {
+            "before": [
+                "h"
+            ],
+            "after": [
+                "<Nop>"
+            ]
+        },
+        {
+            "before": [
+                "j"
+            ],
+            "after": [
+                "h"
+            ]
+        },
+        {
+            "before": [
+                "k"
+            ],
+            "after": [
+                "j"
+            ]
+        },
+        {
+            "before": [
+                "l"
+            ],
+            "after": [
+                "k"
+            ]
+        },
+        {
+            "before": [
+                ";"
+            ],
+            "after": [
+                "l"
+            ]
+        },
+    ],
     "vim.insertModeKeyBindings": [
         {
             "before": [
@@ -308,6 +268,19 @@
     ],
     "vim.useSystemClipboard": true,
     "vim.visualModeKeyBindings": [
+        {
+            "before": [
+                "g",
+                "c",
+                "c"
+            ],
+            "commands": [
+                "editor.action.commentLine"
+            ],
+            "silent": true
+        }
+    ],
+    "vim.visualModeKeyBindingsNonRecursive": [
         {
             "before": [
                 "J"
@@ -344,19 +317,6 @@
             ],
             "silent": true
         },
-        {
-            "before": [
-                "g",
-                "c",
-                "c"
-            ],
-            "commands": [
-                "editor.action.commentLine"
-            ],
-            "silent": true
-        }
-    ],
-    "vim.visualModeKeyBindingsNonRecursive": [
         {
             "before": [
                 "H"
