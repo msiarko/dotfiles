@@ -1,41 +1,22 @@
 {
-    "workbench.startupEditor": "newUntitledFile",
-    "editor.cursorBlinking": "expand",
+    "editor.cursorBlinking": "smooth",
     "editor.renderWhitespace": "all",
-    "editor.suggestSelection": "first",
-    "vsintellicode.modify.editor.suggestSelection": "automaticallyOverrodeDefaultValue",
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.fontLigatures": true,
     "editor.fontFamily": "'FiraCode Nerd Font', 'FiraCode NF', Menlo, Monaco, 'Courier New', monospace",
     "editor.renderControlCharacters": true,
-    "editor.minimap.renderCharacters": false,
     "editor.cursorSmoothCaretAnimation": "on",
     "workbench.editor.decorations.badges": true,
     "workbench.editor.decorations.colors": true,
-    "liveshare.featureSet": "insiders",
     "editor.formatOnType": true,
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,
-    "workbench.editorAssociations": {
-        "*.ipynb": "jupyter-notebook"
-    },
     "debug.allowBreakpointsEverywhere": true,
     "security.workspace.trust.enabled": false,
     "editor.bracketPairColorization.enabled": true,
     "editor.inlineSuggest.enabled": true,
     "editor.guides.bracketPairs": true,
-    "explorer.confirmDelete": false,
-    "javascript.updateImportsOnFileMove.enabled": "always",
-    "[javascript]": {
-        "editor.defaultFormatter": "vscode.typescript-language-features"
-    },
     "vsicons.dontShowNewVersionMessage": true,
-    "[json]": {
-        "editor.defaultFormatter": "vscode.json-language-features"
-    },
-    "emmet.includeLanguages": {
-        "aspnetcorerazor": "html"
-    },
     "terminal.external.windowsExec": "%LocalAppData%\\Microsoft\\WindowsApps\\wt.exe",
     "terminal.integrated.persistentSessionReviveProcess": "never",
     "dotnet.unitTests.runSettingsPath": "/workspaces/runtime/artifacts/obj/vscode/.runsettings",
@@ -45,19 +26,32 @@
         "disable-linters": [
             "resource-requests",
             "resource-limits"
-        ]
+        ],
     },
     "zig.path": "zig",
     "zig.zls.path": "zls",
     "editor.minimap.enabled": false,
-    "editor.lineNumbers": "relative",
     "diffEditor.codeLens": true,
-    "breadcrumbs.enabled": false,
     "remote.autoForwardPortsSource": "hybrid",
+    "workbench.startupEditor": "none",
+    "editor.smoothScrolling": true,
+    "editor.lineNumbers": "relative",
+    "breadcrumbs.enabled": false,
     "vim.foldfix": true,
     "vim.hlsearch": true,
     "vim.highlightedyank.enable": true,
     "vim.leader": "<Space>",
+    "vim.normalModeKeyBindings": [
+        {
+            "before": [
+                ":"
+            ],
+            "commands": [
+                "workbench.action.showCommands",
+            ],
+            "silent": true
+        }
+    ],
     "vim.normalModeKeyBindingsNonRecursive": [
         {
             "before": [
@@ -145,8 +139,9 @@
                 "|"
             ],
             "commands": [
-                ":vsplit"
-            ]
+                "workbench.action.splitEditorRight"
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -154,8 +149,9 @@
                 "-"
             ],
             "commands": [
-                ":split"
-            ]
+                "workbench.action.splitEditorDown"
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -163,8 +159,9 @@
                 "w"
             ],
             "commands": [
-                ":w!"
-            ]
+                "workbench.action.files.save"
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -173,16 +170,8 @@
             ],
             "commands": [
                 "workbench.action.closeActiveEditor"
-            ]
-        },
-        {
-            "before": [
-                "leader",
-                "x"
             ],
-            "commands": [
-                ":x!"
-            ]
+            "silent": true
         },
         {
             "before": [
@@ -191,7 +180,8 @@
             ],
             "commands": [
                 "editor.action.marker.prev"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -200,7 +190,8 @@
             ],
             "commands": [
                 "editor.action.marker.next"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -209,7 +200,8 @@
             ],
             "commands": [
                 "workbench.action.quickOpen"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -217,7 +209,8 @@
             ],
             "commands": [
                 "editor.action.showDefinitionPreviewHover"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -226,7 +219,8 @@
             ],
             "commands": [
                 "editor.action.goToDefinition"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -235,7 +229,8 @@
             ],
             "commands": [
                 "editor.action.goToTypeDefinition"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -244,7 +239,8 @@
             ],
             "commands": [
                 "editor.action.goToImplementation"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -253,7 +249,8 @@
             ],
             "commands": [
                 "editor.action.goToReferences"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -262,7 +259,8 @@
             ],
             "commands": [
                 "editor.action.quickFix"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -271,7 +269,8 @@
             ],
             "commands": [
                 "editor.action.goToDeclaration"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -280,7 +279,8 @@
             ],
             "commands": [
                 "editor.action.rename"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -290,7 +290,8 @@
             ],
             "commands": [
                 "editor.action.refactor"
-            ]
+            ],
+            "silent": true
         }
     ],
     "vim.insertModeKeyBindings": [
@@ -301,7 +302,8 @@
             ],
             "after": [
                 "Esc"
-            ]
+            ],
+            "silent": true
         }
     ],
     "vim.useSystemClipboard": true,
@@ -312,7 +314,8 @@
             ],
             "commands": [
                 "editor.action.outdentLines"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -320,7 +323,8 @@
             ],
             "commands": [
                 "editor.action.indentLines"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -328,7 +332,8 @@
             ],
             "commands": [
                 "editor.action.moveLinesDownAction"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -336,7 +341,8 @@
             ],
             "commands": [
                 "editor.action.moveLinesUpAction"
-            ]
+            ],
+            "silent": true
         },
         {
             "before": [
@@ -346,7 +352,8 @@
             ],
             "commands": [
                 "editor.action.commentLine"
-            ]
+            ],
+            "silent": true
         }
     ],
     "vim.visualModeKeyBindingsNonRecursive": [
@@ -400,7 +407,7 @@
         }
     ],
     "vim.handleKeys": {
-        "<C-i>": false
+        "<C-i>": false,
     },
     "workbench.layoutControl.enabled": false
 }
