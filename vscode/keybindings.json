@@ -36,12 +36,12 @@
     },
     {
         "command": "workbench.action.focusSideBar",
-        "key": "alt+b",
+        "key": "ctrl+e",
         "when": "editorTextFocus"
     },
     {
         "command": "workbench.action.maximizeEditorHideSidebar",
-        "key": "alt+b",
+        "key": "ctrl+e",
         "when": "sideBarFocus"
     },
     {
