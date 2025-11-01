@@ -1,5 +1,6 @@
 {
     "editor.cursorBlinking": "smooth",
+    "telemetry.telemetryLevel": "off",
     "editor.renderWhitespace": "all",
     "diffEditor.ignoreTrimWhitespace": false,
     "editor.fontLigatures": true,
@@ -28,6 +29,7 @@
             "resource-limits"
         ],
     },
+    "zig.zls.enabled": "on",
     "zig.path": "zig",
     "zig.zls.path": "zls",
     "editor.minimap.enabled": false,
@@ -40,6 +42,7 @@
     "vim.foldfix": true,
     "vim.hlsearch": true,
     "vim.highlightedyank.enable": true,
+    "vim.highlightedyank.color": "rgb(77, 83, 91)",
     "vim.leader": "<Space>",
     "vim.normalModeKeyBindingsNonRecursive": [
         {
@@ -162,5 +165,10 @@
     "vim.handleKeys": {
         "<C-i>": false,
     },
-    "workbench.layoutControl.enabled": false
+    "workbench.layoutControl.enabled": false,
+    "lldb.suppressUpdateNotifications": true,
+    "workbench.navigationControl.enabled": false,
+    "dotnet.completion.showCompletionItemsFromUnimportedNamespaces": true,
+    "github.copilot.nextEditSuggestions.enabled": true,
+    "geminicodeassist.project": "isentropic-spring-k1btt"
 }

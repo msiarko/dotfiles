@@ -4,12 +4,11 @@ Set-PSReadLineOption -ShowToolTips
 Set-PSReadLineOption -PredictionSource History
 # Aliases
 function Get-AllChildItem() {
-    Get-ChildItem -Force
+  Get-ChildItem -Force
 }
 
 Set-Alias -Name ll -Value Get-AllChildItem
 
-oh-my-posh init pwsh --config 'D:\Projects\dotfiles\oh-my-posh\theme.omp.json' | Invoke-Expression
 # Import the Chocolatey Profile that contains the necessary code to enable
 # tab-completions to function for `choco`.
 # Be aware that if you are missing these lines from your profile, tab completion
