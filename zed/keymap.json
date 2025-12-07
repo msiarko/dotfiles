@@ -9,8 +9,18 @@
       ";": "vim::Right",
       "\"": "vim::RepeatFind",
       "g ;": "vim::SelectNext",
-      "g k": ["vim::Down", { "display_lines": true }],
-      "g l": ["vim::Up", { "display_lines": true }],
+      "g k": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ],
+      "g l": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ],
       "g \"": "vim::ChangeListOlder",
       "shift-j": "vim::WindowTop",
       "shift-;": "vim::WindowBottom",
@@ -29,20 +39,13 @@
   {
     "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
     "bindings": {
-      // Movement
       "j": "vim::WrappingLeft",
       ";": "vim::WrappingRight",
-
-      // Selection manipulation
       "\"": "vim::HelixCollapseSelection",
-
-      // Goto mode
       "g j": "vim::StartOfLine",
       "g ;": "vim::EndOfLine",
       "shift-;": "pane::ActivateNextItem",
       "shift-j": "pane::ActivatePreviousItem",
-
-      // Window mode
       "space w j": "workspace::ActivatePaneLeft",
       "space w ;": "workspace::ActivatePaneRight",
       "space w l": "workspace::ActivatePaneUp",
@@ -52,7 +55,6 @@
   {
     "context": "VimControl && !menu || !Editor && !Terminal",
     "bindings": {
-      // window related commands (ctrl-w X)
       "ctrl-w ctrl-j": "workspace::ActivatePaneLeft",
       "ctrl-w ctrl-;": "workspace::ActivatePaneRight",
       "ctrl-w ctrl-l": "workspace::ActivatePaneUp",
@@ -68,7 +70,6 @@
     }
   },
   {
-    // netrw compatibility
     "context": "ProjectPanel && not_editing",
     "bindings": {
       "j": "project_panel::CollapseSelectedEntry",
@@ -95,9 +96,6 @@
   {
     "context": "os != macos && Editor && edit_prediction_conflict",
     "bindings": {
-      // alt-l is provided as an alternative to tab/alt-tab. and will be displayed in the UI. This
-      // is because alt-tab may not be available, as it is often used for window switching on Linux
-      // and Windows.
       "alt-;": "editor::AcceptEditPrediction"
     }
   },
