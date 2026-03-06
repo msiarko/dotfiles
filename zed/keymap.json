@@ -12,14 +12,14 @@
       "g k": [
         "vim::Down",
         {
-          "display_lines": true
-        }
+          "display_lines": true,
+        },
       ],
       "g l": [
         "vim::Up",
         {
-          "display_lines": true
-        }
+          "display_lines": true,
+        },
       ],
       "g \"": "vim::ChangeListOlder",
       "shift-j": "vim::WindowTop",
@@ -27,14 +27,24 @@
       "z ;": "vim::ColumnRight",
       "z j": "vim::ColumnLeft",
       "z shift-;": "vim::HalfPageRight",
-      "z shift-j": "vim::HalfPageLeft"
-    }
+      "z shift-j": "vim::HalfPageLeft",
+    },
   },
   {
     "context": "vim_mode == insert",
     "bindings": {
-      "k k": "vim::NormalBefore"
-    }
+      "k k": "vim::NormalBefore",
+      "ctrl-s": "workspace::Save",
+    },
+  },
+  {
+    "context": "(vim_mode == visual || vim_mode == helix_select) && !menu",
+    "bindings": {
+      "shift-k": "editor::MoveLineDown",
+      "shift-l": "editor::MoveLineUp",
+      "shift-j": "editor::Outdent",
+      "shift-;": "editor::Indent",
+    },
   },
   {
     "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
@@ -49,8 +59,8 @@
       "space w j": "workspace::ActivatePaneLeft",
       "space w ;": "workspace::ActivatePaneRight",
       "space w l": "workspace::ActivatePaneUp",
-      "space w k": "workspace::ActivatePaneDown"
-    }
+      "space w k": "workspace::ActivatePaneDown",
+    },
   },
   {
     "context": "VimControl && !menu || !Editor && !Terminal",
@@ -66,8 +76,8 @@
       "ctrl-w shift-j": "workspace::MovePaneLeft",
       "ctrl-w shift-;": "workspace::MovePaneRight",
       "ctrl-w shift-l": "workspace::MovePaneUp",
-      "ctrl-w shift-k": "workspace::MovePaneDown"
-    }
+      "ctrl-w shift-k": "workspace::MovePaneDown",
+    },
   },
   {
     "context": "ProjectPanel && not_editing",
@@ -75,29 +85,29 @@
       "j": "project_panel::CollapseSelectedEntry",
       ";": "vim::MenuSelectNext",
       "l": "vim::MenuSelectPrevious",
-      "k": "project_panel::ExpandSelectedEntry"
-    }
+      "k": "project_panel::ExpandSelectedEntry",
+    },
   },
   {
     "context": "OutlinePanel && not_editing",
     "bindings": {
       "k": "menu::SelectNext",
-      "l": "menu::SelectPrevious"
-    }
+      "l": "menu::SelectPrevious",
+    },
   },
   {
     "context": "GitPanel && ChangesList",
     "use_key_equivalents": true,
     "bindings": {
       "l": "menu::SelectPrevious",
-      "k": "menu::SelectNext"
-    }
+      "k": "menu::SelectNext",
+    },
   },
   {
     "context": "os != macos && Editor && edit_prediction_conflict",
     "bindings": {
-      "alt-;": "editor::AcceptEditPrediction"
-    }
+      "alt-;": "editor::AcceptEditPrediction",
+    },
   },
   {
     "context": "SettingsWindow > NavigationMenu && !search",
@@ -105,7 +115,7 @@
       ";": "settings_editor::ExpandNavEntry",
       "j": "settings_editor::CollapseNavEntry",
       "l": "settings_editor::FocusPreviousNavEntry",
-      "": "settings_editor::FocusNextNavEntry"
-    }
-  }
+      "": "settings_editor::FocusNextNavEntry",
+    },
+  },
 ]
