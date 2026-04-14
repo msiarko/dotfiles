@@ -2,6 +2,7 @@ vim.o.autocomplete = false
 vim.o.pumborder = 'rounded'
 vim.o.completeopt = 'menu,menuone,noinsert,popup,fuzzy'
 vim.o.updatetime = 200
+vim.o.winborder = 'rounded'
 
 local kind_icons = {
     Text = "",
@@ -74,8 +75,16 @@ vim.api.nvim_create_autocmd('LspAttach', {
         vim.keymap.set('n', 'go', vim.lsp.buf.declaration, { desc = "Go to declaration" })
         vim.keymap.set('n', 'gs', vim.lsp.buf.signature_help, { desc = "Show signature help" })
         vim.keymap.set('n', 'rr', vim.lsp.buf.rename, { desc = "Rename symbol" })
-        vim.keymap.set({ 'n', 'x' }, '<F3>', '<cmd>lua vim.lsp.buf.format({async = true})<cr>', { desc = "Format code" })
+        vim.keymap.set({ 'n', 'x' }, '<F3>', function()
+            vim.lsp.buf.format({ async = true })
+        end, { desc = "Format code" })
         vim.keymap.set('n', 'g.', vim.lsp.buf.code_action, { desc = "Show code actions" })
+        vim.keymap.set("n", "K", function()
+            vim.lsp.buf.hover({
+                focusable = true,
+                wrap = true,
+            })
+        end, { desc = "LSP hover with rounded border" })
     end
 })
 
