@@ -7,17 +7,17 @@ local modes = { 'n', 'v', 'o' }
 -- Define remappings
 local remaps = {
     h = '<Nop>',
-    j = 'h',  -- Move left
-    k = 'j',  -- Move down
-    l = 'k',  -- Move up
-    [';'] = 'l',  -- Move right
+    j = 'h',     -- Move left
+    k = 'j',     -- Move down
+    l = 'k',     -- Move up
+    [';'] = 'l', -- Move right
 }
 
 -- Apply remappings across modes
 for _, mode in ipairs(modes) do
-  for new_key, original_key in pairs(remaps) do
-    vim.keymap.set(mode, new_key, original_key, opts)
-  end
+    for new_key, original_key in pairs(remaps) do
+        vim.keymap.set(mode, new_key, original_key, opts)
+    end
 end
 
 vim.g.mapleader = " "

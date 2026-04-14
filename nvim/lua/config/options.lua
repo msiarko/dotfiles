@@ -4,6 +4,8 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
 
 vim.opt.smartindent = true
 
@@ -42,20 +44,20 @@ local signs = {
 }
 
 local signConf = {
-  text = {},
-  texthl = {},
-  numhl = {},
+    text = {},
+    texthl = {},
+    numhl = {},
 }
 
 for type, icon in pairs(signs) do
-  local severityName = string.upper(type)
-  local severity = vim.diagnostic.severity[severityName]
-  local hl = "DiagnosticSign" .. type
-  signConf.text[severity] = icon
-  signConf.texthl[severity] = hl
-  signConf.numhl[severity] = hl
+    local severityName = string.upper(type)
+    local severity = vim.diagnostic.severity[severityName]
+    local hl = "DiagnosticSign" .. type
+    signConf.text[severity] = icon
+    signConf.texthl[severity] = hl
+    signConf.numhl[severity] = hl
 end
 
 vim.diagnostic.config({
-  signs = signConf,
+    signs = signConf,
 })

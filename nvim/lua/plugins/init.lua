@@ -1,0 +1,19 @@
+vim.pack.add({
+    { src = "https://github.com/nvim-tree/nvim-web-devicons" },
+    { src = "https://github.com/lewis6991/gitsigns.nvim" },
+    { src = "https://github.com/nvim-lua/plenary.nvim" },
+    {
+        src = "https://github.com/ThePrimeagen/harpoon",
+        version = "harpoon2"
+    },
+    { src = "https://github.com/neovim/nvim-lspconfig" },
+    { src = "https://github.com/nvim-lualine/lualine.nvim" },
+    { src = "https://github.com/rachartier/tiny-inline-diagnostic.nvim" },
+    { src = "https://github.com/mbbill/undotree" },
+    {
+        src = "https://github.com/nvim-treesitter/nvim-treesitter",
+        version = "main"
+    },
+    { src = "https://github.com/sainnhe/gruvbox-material" },
+    { src = "https://github.com/dmtrKovalenko/fff.nvim" },
+})
