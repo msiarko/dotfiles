@@ -16,4 +16,5 @@ vim.pack.add({
     },
     { src = "https://github.com/sainnhe/gruvbox-material" },
     { src = "https://github.com/dmtrKovalenko/fff.nvim" },
+    { src = "https://github.com/windwp/nvim-autopairs" },
 })
