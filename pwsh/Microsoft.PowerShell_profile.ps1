@@ -9,4 +9,4 @@ function Get-AllChildItem() {
 
 Set-Alias -Name ll -Value Get-AllChildItem
 
-oh-my-posh init pwsh | Invoke-Expression
+oh-my-posh init pwsh --config "D:\Projects\dotfiles\pwsh\spaceship.omp.json" | Invoke-Expression
