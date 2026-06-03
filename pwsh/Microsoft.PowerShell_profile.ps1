@@ -2,11 +2,17 @@
 Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
 Set-PSReadLineOption -ShowToolTips
 Set-PSReadLineOption -PredictionSource History
+Set-PSReadLineOption -HistorySearchCursorMovesToEnd
+Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
+Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+
+Import-Module -Name Terminal-Icons
+
 # Aliases
 function Get-AllChildItem() {
-    Get-ChildItem -Force
+    Get-ChildItem @args -Force
 }
 
 Set-Alias -Name ll -Value Get-AllChildItem
 
-oh-my-posh init pwsh --config "D:\Projects\dotfiles\pwsh\spaceship.omp.json" | Invoke-Expression
+oh-my-posh init pwsh --config $($env:DOTFILES + "\pwsh\spaceship.omp.json") | Invoke-Expression
