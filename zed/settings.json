@@ -7,27 +7,57 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "project_panel": {
+    "dock": "left"
+  },
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
+  "show_whitespaces": "all",
+  "edit_predictions": {
+    "provider": "copilot",
+  },
   "telemetry": {
     "diagnostics": false,
-    "metrics": false
+    "metrics": false,
   },
   "vim_mode": true,
-  "features": {
-    "edit_prediction_provider": "copilot"
-  },
   "ui_font_size": 16,
   "buffer_font_size": 15,
-  "ui_font_features": {
-    "liga": true
+  "buffer_font_features": {
+    "liga": true,
   },
   "terminal": {
+    "shell": {
+      "with_arguments": {
+        "program": "pwsh.exe",
+        "args": ["-NoLogo"],
+      },
+    },
+    "font_family": "FiraCode Nerd Font Mono",
     "font_features": {
-      "liga": true
-    }
+      "liga": true,
+    },
+  },
+  "languages": {
+    "CSharp": {
+      "language_servers": ["roslyn"],
+    },
   },
   "theme": {
     "mode": "system",
     "light": "Ayu Light",
-    "dark": "Ayu Dark"
-  }
+    "dark": "Ayu Dark",
+  },
 }
