@@ -59,7 +59,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
                     }
                 end,
             })
-            vim.keymap.set("i", "<C-f>", vim.lsp.completion.get, { desc = "Trigger Autocompletion" })
+            vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, { desc = "Trigger Autocompletion" })
             vim.keymap.set('i', '<CR>', function()
                 if vim.fn.pumvisible() ~= 0 then
                     return '<C-y>'
