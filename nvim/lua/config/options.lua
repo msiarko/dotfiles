@@ -11,10 +11,13 @@ vim.opt.smartindent = true
 
 vim.opt.wrap = false
 
-vim.opt.swapfile = false
-vim.opt.backup = false
-vim.opt.undodir = vim.fs.joinpath(vim.fn.stdpath("data"), "undodir")
+local undodir = vim.fs.joinpath(vim.fn.stdpath("data"), "undodir")
+if vim.fn.isdirectory(undodir) == 0 then
+    vim.fn.mkdir(undodir, "p")
+end
+vim.opt.undodir = undodir
 vim.opt.undofile = true
+
 
 vim.opt.hlsearch = false
 vim.opt.incsearch = true

@@ -1,8 +1,8 @@
-vim.o.autocomplete = false
 vim.o.pumborder = 'rounded'
 vim.o.completeopt = 'menu,menuone,noinsert,popup,fuzzy'
 vim.o.updatetime = 200
 vim.o.winborder = 'rounded'
+
 
 local kind_icons = {
     Text = "",
@@ -59,42 +59,19 @@ vim.api.nvim_create_autocmd('LspAttach', {
                     }
                 end,
             })
-            vim.keymap.set("i", "<C-Space>", vim.lsp.completion.get, { desc = "Trigger Autocompletion" })
-            vim.keymap.set('i', '<CR>', function()
-                if vim.fn.pumvisible() ~= 0 then
-                    return '<C-y>'
-                end
-                return '<CR>'
-            end, { expr = true })
         end
-
-        vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = "Go to definition" })
-        vim.keymap.set('n', 'gD', vim.lsp.buf.type_definition, { desc = "Go to type definition" })
-        vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, { desc = "Go to implementation" })
-        vim.keymap.set('n', 'gr', vim.lsp.buf.references, { desc = "Go to references" })
-        vim.keymap.set('n', 'go', vim.lsp.buf.declaration, { desc = "Go to declaration" })
-        vim.keymap.set('n', 'gs', vim.lsp.buf.signature_help, { desc = "Show signature help" })
-        vim.keymap.set('n', 'rr', vim.lsp.buf.rename, { desc = "Rename symbol" })
-        vim.keymap.set({ 'n', 'x' }, '<F3>', function()
-            vim.lsp.buf.format({ async = true })
-        end, { desc = "Format code" })
-        vim.keymap.set('n', 'g.', vim.lsp.buf.code_action, { desc = "Show code actions" })
-        vim.keymap.set("n", "K", function()
-            vim.lsp.buf.hover({
-                focusable = true,
-                wrap = true,
-            })
-        end, { desc = "LSP hover with rounded border" })
     end
 })
 
+
 local capabilities = vim.lsp.protocol.make_client_capabilities()
 capabilities.textDocument.completion.completionItem.snippetSupport = true
+
 vim.lsp.config('*', {
     capabilities = capabilities,
 })
 
-local servers = { 'lua_ls', 'zls', 'rust_analyzer', 'roslyn_ls' }
+local servers = { 'zls', 'rust_analyzer', 'roslyn_ls', 'fsautocomplete' }
 for _, server in ipairs(servers) do
     vim.lsp.enable(server)
 end

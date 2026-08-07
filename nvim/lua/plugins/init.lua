@@ -14,6 +14,7 @@ vim.pack.add({
         src = "https://github.com/nvim-treesitter/nvim-treesitter",
         version = "main"
     },
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter-textobjects" },
     { src = "https://github.com/sainnhe/gruvbox-material" },
     { src = "https://github.com/dmtrKovalenko/fff.nvim" },
     { src = "https://github.com/windwp/nvim-autopairs" },

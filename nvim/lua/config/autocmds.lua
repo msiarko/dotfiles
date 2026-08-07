@@ -6,21 +6,20 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
-vim.api.nvim_create_autocmd('PackChanged', {
-    callback = function(ev)
-        local name, kind = ev.data.spec.name, ev.data.kind
-        if name == 'fff.nvim' and (kind == 'install' or kind == 'update') then
-            if not ev.data.active then
-                vim.cmd.packadd('fff.nvim')
-            end
-            require('fff.download').download_or_build_binary()
-        end
-    end,
-})
-
 vim.api.nvim_create_autocmd('FileType', {
     pattern = { 'fff_input' },
     callback = function()
-        vim.opt_local.autocomplete = false
+        -- removed invalid autocomplete option
     end,
 })
+
+vim.api.nvim_create_autocmd({ "BufWritePre" }, {
+    desc = "Automatically create parent directories on save",
+    callback = function(event)
+        if event.match:match("^%w%w+:[\\/][\\/]") then return end
+        local file = vim.uv.fs_realpath(event.match) or event.match
+        vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
+    end,
+})
+
+
