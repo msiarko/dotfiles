@@ -1,3 +1,6 @@
+# Env
+$env:DOTFILES = Join-Path $([Environment]::GetFolderPath('UserProfile')) "Projects" "dotfiles"
+
 # Autocompletion
 Set-PSReadlineKeyHandler -Key Tab -Function MenuComplete
 Set-PSReadLineOption -ShowToolTips
@@ -15,4 +18,5 @@ function Get-AllChildItem() {
 
 Set-Alias -Name ll -Value Get-AllChildItem
 
-oh-my-posh init pwsh --config $($env:DOTFILES + "\pwsh\spaceship.omp.json") | Invoke-Expression
+oh-my-posh init pwsh --config $($(Join-Path $env:DOTFILES $(Join-Path "pwsh" "spaceship.omp.json"))) | Invoke-Expression
+
