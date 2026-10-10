@@ -15,7 +15,6 @@ for _, mode in ipairs(modes) do
     end
 end
 
-vim.g.mapleader = " "
 vim.keymap.set("n", "<leader>e", vim.cmd.Ex, { desc = "Open file explorer" })
 
 vim.keymap.set("v", "K", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
@@ -36,7 +35,7 @@ vim.keymap.set('n', '<A-;>', ':bnext<CR>', { desc = "Next buffer" })
 vim.keymap.set('n', '<A-j>', ':bprevious<CR>', { desc = "Previous buffer" })
 
 vim.keymap.set('n', '<leader>w', function()
-    vim.lsp.buf.format()
+    vim.lsp.buf.format({ async = false })
     vim.cmd('w!')
 end, { desc = "Format and force save buffer" })
 vim.keymap.set('n', '<leader>Q', ':q<CR>', { desc = "Quit editor" })

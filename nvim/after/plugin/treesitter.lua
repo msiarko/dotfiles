@@ -5,7 +5,6 @@ require('nvim-treesitter').install({
     'json',
     'toml',
     'c_sharp',
-    'rust',
     'fsharp'
 })
 

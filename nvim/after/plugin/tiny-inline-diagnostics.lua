@@ -5,8 +5,5 @@ require("tiny-inline-diagnostic").setup({
     preset = "modern",
 
     -- Set the background of the diagnostic to transparent
-    transparent_bg = false,
-    hi = {
-        background = "None"
-    }
+    transparent_bg = true,
 })

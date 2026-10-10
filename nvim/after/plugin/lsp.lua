@@ -54,7 +54,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
                     return {
                         word = item.label,
                         abbr = string.format("%s %s", icon, truncate(item.label, 15)),
-                        kind = "",
+                        kind = kind_name,
                         menu = truncate(item.detail, 50),
                     }
                 end,
@@ -71,7 +71,7 @@ vim.lsp.config('*', {
     capabilities = capabilities,
 })
 
-local servers = { 'zls', 'rust_analyzer', 'roslyn_ls', 'fsautocomplete' }
+local servers = { 'zls', 'roslyn_ls', 'fsautocomplete' }
 for _, server in ipairs(servers) do
     vim.lsp.enable(server)
 end
