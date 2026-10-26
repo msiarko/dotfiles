@@ -10,7 +10,7 @@ local opts = {
         lualine_b = { 'branch', 'diff', 'diagnostics' },
         lualine_c = { 'lsp_status' },
         lualine_x = {},
-        lualine_y = { 'encoding', 'fileformat', 'filetype' },
+        lualine_y = { 'encoding', 'fileformat', { 'filetype', colored = false, icon_only = true } },
         lualine_z = { 'location' }
     },
     tabline = {
