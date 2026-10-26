@@ -1,6 +1,5 @@
 vim.o.pumborder = 'rounded'
 vim.o.completeopt = 'menu,menuone,noinsert,popup,fuzzy'
-vim.o.updatetime = 200
 vim.o.winborder = 'rounded'
 
 
@@ -33,8 +32,8 @@ local kind_icons = {
 }
 
 local function truncate(str, max_len)
-    if str and #str > max_len then
-        return string.sub(str, 1, max_len) .. "…"
+    if str and vim.fn.strchars(str) > max_len then
+        return vim.fn.strcharpart(str, 0, max_len) .. "…"
     end
     return str or ""
 end
@@ -71,7 +70,7 @@ vim.lsp.config('*', {
     capabilities = capabilities,
 })
 
-local servers = { 'zls', 'roslyn_ls', 'fsautocomplete' }
+local servers = { 'zls', 'roslyn_ls', 'rust_analyzer' }
 for _, server in ipairs(servers) do
     vim.lsp.enable(server)
 end

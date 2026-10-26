@@ -1,5 +1,5 @@
 local opts = { noremap = true, silent = true }
-local modes = { 'n', 'v', 'o' }
+local modes = { 'n', 'x', 'o' }
 
 local remaps = {
     h = '<Nop>',
@@ -16,6 +16,9 @@ for _, mode in ipairs(modes) do
 end
 
 vim.keymap.set("n", "<leader>e", vim.cmd.Ex, { desc = "Open file explorer" })
+vim.keymap.set("n", "<leader>qf", function()
+  vim.diagnostic.setqflist({ open = true })
+end, { desc = "Show diagnostics in quickfix" })
 
 vim.keymap.set("v", "K", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
 vim.keymap.set("v", "L", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
@@ -46,10 +49,10 @@ vim.keymap.set('n', '<C-+>', '<C-w>+', { desc = "Increase window height" })
 vim.keymap.set('n', '<C->>', '<C-w>>', { desc = "Increase window width" })
 vim.keymap.set('n', '<C-<>', '<C-w><', { desc = "Decrease window width" })
 
-vim.keymap.set('n', '<A-d>', 'Yp', { desc = "Duplicate current line down" })
+vim.keymap.set('n', '<A-d>', 'yyp', { desc = "Duplicate current line down" })
 vim.keymap.set("n", '<leader>i',
     function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ 0 }), { 0 })
+        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
     end, { desc = "Toggle inlay hints" })
 
 
@@ -72,10 +75,10 @@ vim.api.nvim_create_autocmd('LspAttach', {
             map("i", "<C-Space>", vim.lsp.completion.get, "Trigger Autocompletion")
             vim.keymap.set('i', '<CR>', function()
                 if vim.fn.pumvisible() ~= 0 then
-                    return '<C-y>'
+                    return vim.keycode('<C-y>')
                 end
-                return '<CR>'
-            end, { expr = true, buffer = buffer, silent = true, desc = "Accept Completion" })
+                return require('nvim-autopairs').autopairs_cr()
+            end, { expr = true, replace_keycodes = false, buffer = buffer, silent = true, desc = "Accept Completion" })
         end
 
         map('n', 'gd', vim.lsp.buf.definition, "Go to definition")
@@ -97,4 +100,3 @@ vim.api.nvim_create_autocmd('LspAttach', {
         end, { buffer = buffer, silent = true, desc = "LSP hover with rounded border" })
     end
 })
-

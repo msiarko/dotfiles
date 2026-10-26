@@ -11,7 +11,7 @@ local opts = {
         lualine_c = { 'lsp_status' },
         lualine_x = {},
         lualine_y = { 'encoding', 'fileformat', 'filetype' },
-        lualine_z = { 'location', "os.date('%a %b %d %H:%M')" }
+        lualine_z = { 'location' }
     },
     tabline = {
         lualine_a = { 'buffers' }

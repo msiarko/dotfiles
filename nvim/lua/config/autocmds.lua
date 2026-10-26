@@ -6,13 +6,6 @@ vim.api.nvim_create_autocmd("TextYankPost", {
     end,
 })
 
-vim.api.nvim_create_autocmd('FileType', {
-    pattern = { 'fff_input' },
-    callback = function()
-        -- removed invalid autocomplete option
-    end,
-})
-
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
     desc = "Automatically create parent directories on save",
     callback = function(event)
@@ -21,5 +14,3 @@ vim.api.nvim_create_autocmd({ "BufWritePre" }, {
         vim.fn.mkdir(vim.fn.fnamemodify(file, ":p:h"), "p")
     end,
 })
-
-
