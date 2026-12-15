@@ -1,4 +1,4 @@
-local opts = { noremap = true, silent = true }
+local opts = { silent = true }
 local modes = { 'n', 'x', 'o' }
 
 local remaps = {
@@ -17,19 +17,25 @@ end
 
 vim.keymap.set("n", "<leader>e", vim.cmd.Ex, { desc = "Open file explorer" })
 vim.keymap.set("n", "<leader>qf", function()
-  vim.diagnostic.setqflist({ open = true })
+    vim.diagnostic.setqflist({ open = true })
 end, { desc = "Show diagnostics in quickfix" })
 
-vim.keymap.set("v", "K", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
-vim.keymap.set("v", "L", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
+vim.keymap.set("x", "K", ":m '>+1<CR>gv=gv", { desc = "Move selected lines down" })
+vim.keymap.set("x", "L", ":m '<-2<CR>gv=gv", { desc = "Move selected lines up" })
 
 vim.keymap.set('n', 'n', 'nzz', { desc = "Next search match (centered)" })
 vim.keymap.set('n', 'N', 'Nzz', { desc = "Previous search match (centered)" })
 
 vim.keymap.set("i", "kk", "<Esc>", { desc = "Escape insert mode" })
 vim.keymap.set("n", "<leader><leader>", function()
-    vim.cmd("so")
-end, { desc = "Source current file" })
+    local ft = vim.bo.filetype
+    if ft == 'lua' or ft == 'vim' then
+        vim.cmd("source %")
+        vim.notify("Sourced " .. vim.fn.expand("%:t"), vim.log.levels.INFO)
+    else
+        vim.notify("Cannot source filetype: " .. (ft ~= '' and ft or 'none'), vim.log.levels.WARN)
+    end
+end, { desc = "Source current Lua/Vim file" })
 
 vim.keymap.set('n', '<leader>|', ':vsplit<CR>', { desc = "Split window vertically" })
 vim.keymap.set('n', '<leader>-', ':split<CR>', { desc = "Split window horizontally" })
@@ -38,9 +44,12 @@ vim.keymap.set('n', '<A-;>', ':bnext<CR>', { desc = "Next buffer" })
 vim.keymap.set('n', '<A-j>', ':bprevious<CR>', { desc = "Previous buffer" })
 
 vim.keymap.set('n', '<leader>w', function()
-    vim.lsp.buf.format({ async = false })
-    vim.cmd('w!')
-end, { desc = "Format and force save buffer" })
+    local clients = vim.lsp.get_clients({ bufnr = 0, method = 'textDocument/formatting' })
+    if #clients > 0 then
+        vim.lsp.buf.format({ async = false, timeout_ms = 2000 })
+    end
+    vim.cmd('write')
+end, { desc = "Format and save buffer" })
 vim.keymap.set('n', '<leader>Q', ':q<CR>', { desc = "Quit editor" })
 vim.keymap.set('n', '<leader>q', ':bdelete<CR>', { desc = "Delete buffer" })
 
@@ -50,53 +59,36 @@ vim.keymap.set('n', '<C->>', '<C-w>>', { desc = "Increase window width" })
 vim.keymap.set('n', '<C-<>', '<C-w><', { desc = "Decrease window width" })
 
 vim.keymap.set('n', '<A-d>', 'yyp', { desc = "Duplicate current line down" })
-vim.keymap.set("n", '<leader>i',
-    function()
-        vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
-    end, { desc = "Toggle inlay hints" })
-
+vim.keymap.set("n", '<leader>i', function()
+    vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = 0 }), { bufnr = 0 })
+end, { desc = "Toggle inlay hints" })
 
 vim.keymap.set('n', '<C-w>j', '<C-w>h', { desc = 'Move to left split' })
 vim.keymap.set('n', '<C-w>k', '<C-w>j', { desc = 'Move to below split' })
 vim.keymap.set('n', '<C-w>l', '<C-w>k', { desc = 'Move to above split' })
 vim.keymap.set('n', '<C-w>;', '<C-w>l', { desc = 'Move to right split' })
 
-vim.api.nvim_create_autocmd('LspAttach', {
-    desc = 'LSP keymaps and configurations',
-    callback = function(args)
-        local client = vim.lsp.get_client_by_id(args.data.client_id)
-        local buffer = args.buf
-
-        local function map(mode, lhs, rhs, desc)
-            vim.keymap.set(mode, lhs, rhs, { buffer = buffer, silent = true, desc = desc })
-        end
-
-        if client and client:supports_method('textDocument/completion') then
-            map("i", "<C-Space>", vim.lsp.completion.get, "Trigger Autocompletion")
-            vim.keymap.set('i', '<CR>', function()
-                if vim.fn.pumvisible() ~= 0 then
-                    return vim.keycode('<C-y>')
-                end
-                return require('nvim-autopairs').autopairs_cr()
-            end, { expr = true, replace_keycodes = false, buffer = buffer, silent = true, desc = "Accept Completion" })
-        end
-
-        map('n', 'gd', vim.lsp.buf.definition, "Go to definition")
-        map('n', 'gD', vim.lsp.buf.type_definition, "Go to type definition")
-        map('n', 'gi', vim.lsp.buf.implementation, "Go to implementation")
-        map('n', 'gr', vim.lsp.buf.references, "Go to references")
-        map('n', 'go', vim.lsp.buf.declaration, "Go to declaration")
-        map('n', 'gs', vim.lsp.buf.signature_help, "Show signature help")
-        map('n', 'rr', vim.lsp.buf.rename, "Rename symbol")
-        vim.keymap.set({ 'n', 'x' }, '<F3>', function()
-            vim.lsp.buf.format({ async = true })
-        end, { buffer = buffer, silent = true, desc = "Format code" })
-        map('n', 'g.', vim.lsp.buf.code_action, "Show code actions")
-        vim.keymap.set("n", "K", function()
-            vim.lsp.buf.hover({
-                focusable = true,
-                wrap = true,
-            })
-        end, { buffer = buffer, silent = true, desc = "LSP hover with rounded border" })
+vim.keymap.set('i', '<CR>', function()
+    if vim.fn.pumvisible() ~= 0 and vim.fn.complete_info({ 'selected' }).selected ~= -1 then
+        return vim.keycode('<C-y>')
     end
-})
+    return require('nvim-autopairs').autopairs_cr()
+end, { expr = true, replace_keycodes = false, silent = true, desc = 'Accept completion or newline' })
+
+vim.keymap.set('i', '<Tab>', function()
+    if vim.fn.pumvisible() ~= 0 then
+        return '<C-n>'
+    elseif vim.snippet.active({ direction = 1 }) then
+        return '<Cmd>lua vim.snippet.jump(1)<CR>'
+    end
+    return '<Tab>'
+end, { expr = true, silent = true, desc = 'Next completion item or snippet jump' })
+
+vim.keymap.set('i', '<S-Tab>', function()
+    if vim.fn.pumvisible() ~= 0 then
+        return '<C-p>'
+    elseif vim.snippet.active({ direction = -1 }) then
+        return '<Cmd>lua vim.snippet.jump(-1)<CR>'
+    end
+    return '<S-Tab>'
+end, { expr = true, silent = true, desc = 'Previous completion item or snippet jump' })

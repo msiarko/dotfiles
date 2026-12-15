@@ -1,4 +1,6 @@
+local theme_group = vim.api.nvim_create_augroup("GruvboxMaterialOverrides", { clear = true })
 vim.api.nvim_create_autocmd("ColorScheme", {
+    group = theme_group,
     pattern = "gruvbox-material",
     callback = function()
         local black = "#000000"

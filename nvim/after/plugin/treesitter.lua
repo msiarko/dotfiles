@@ -1,12 +1,22 @@
-require('nvim-treesitter').install({
+local ensure_installed = {
     'zig',
     'vimdoc',
     'json',
     'toml',
     'c_sharp',
-})
+}
 
+local missing = vim.tbl_filter(function(lang)
+    return #vim.api.nvim_get_runtime_file('parser/' .. lang .. '.*', false) == 0
+end, ensure_installed)
+
+if #missing > 0 then
+    require('nvim-treesitter').install(missing)
+end
+
+local ts_group = vim.api.nvim_create_augroup('TreesitterStart', { clear = true })
 vim.api.nvim_create_autocmd('FileType', {
+    group = ts_group,
     callback = function(args)
         pcall(vim.treesitter.start, args.buf)
     end,
