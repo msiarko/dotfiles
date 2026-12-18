@@ -235,7 +235,11 @@ vim.lsp.config('*', {
     capabilities = capabilities,
 })
 
-local servers = { 'zls', 'roslyn_ls', 'rust_analyzer', 'lua_ls' }
+vim.lsp.config("roslyn_ls", {
+    filetypes = { "razor", "cs" },
+})
+
+local servers = { 'zls', 'roslyn_ls', 'rust_analyzer', 'lua_ls', 'tsc', 'html', 'cssls', 'jsonls' }
 for _, server in ipairs(servers) do
     vim.lsp.enable(server)
 end

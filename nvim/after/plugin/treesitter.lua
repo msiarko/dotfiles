@@ -4,6 +4,9 @@ local ensure_installed = {
     'json',
     'toml',
     'c_sharp',
+    'html',
+    'typescript',
+    'javascript',
 }
 
 local missing = vim.tbl_filter(function(lang)
